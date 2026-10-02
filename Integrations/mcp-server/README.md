@@ -2,7 +2,7 @@
 
 [Русская версия](./README.ru.md)
 
-A [Model Context Protocol](https://modelcontextprotocol.io) server that gives an AI agent (Claude Code, Kilo Code, Cursor or any other MCP client) access to planner data per YouTrack project: the working sprint and its issues by role, history, capacity, calendar and absences, releases, reminders. Under the hood it speaks the planner's [external REST contract](../openapi-sprint.yaml), edition 3.51.0; the server keeps no state, has no accounts of its own and adds no permissions.
+A [Model Context Protocol](https://modelcontextprotocol.io) server that gives an AI agent (Kilo Code, Cursor or any other MCP client) access to planner data per YouTrack project: the working sprint and its issues by role, history, capacity, calendar and absences, releases, reminders. Under the hood it speaks the planner's [external REST contract](../openapi-sprint.yaml), edition 3.51.0; the server keeps no state, has no accounts of its own and adds no permissions.
 
 **Server version 0.2.0 · compatible with planner ≥ 3.51.0** (checked by the project overview tool; on planner 3.49.1–3.50.x every tool works except `planner_get_my_roles` and `planner_remove_release`).
 
@@ -45,7 +45,7 @@ The log goes to stderr as JSON lines: time, tool, project key, outcome, refusal 
 
 The token is a permanent token of a YouTrack user (profile → Authentication → New token). Keep it in the client's secure store, never in prompts.
 
-**Claude Code** — a `.mcp.json` file in the agent's project directory; the value is expanded from the environment at start:
+A `.mcp.json` file in the agent's project directory (Kilo Code, Cursor and other clients with file-based configuration); the value is expanded from the environment at start:
 
 ```json
 {
@@ -59,13 +59,7 @@ The token is a permanent token of a YouTrack user (profile → Authentication �
 }
 ```
 
-Or by command (the token lands in the client configuration in plain text):
-
-```bash
-claude mcp add --transport http planner http://localhost:8085/mcp --header "Authorization: Bearer <token>"
-```
-
-**Kilo Code, Cursor and others** — type `streamable-http` (`http`), the same address and the same header.
+Clients with a different configuration format — connection type `streamable-http` (`http`), the same address and the same header.
 
 The agent's first call is `planner_get_project_overview`: planner version and compatibility, whether the planner is configured in the project, active roles, the working slot state. The agent quickstart is the resource `planner://guide/quickstart` and the server `instructions` field.
 

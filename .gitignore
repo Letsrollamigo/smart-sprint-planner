@@ -12,7 +12,7 @@ Thumbs.db
 playwright/.auth/user.json
 playwright/.auth/*.json
 
-# Claude Design internal mirror — не публикуем в public GitHub
+# Internal design mirror — не публикуем в public GitHub
 design/
 marketplace-screenshots/
 
