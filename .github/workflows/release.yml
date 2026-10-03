@@ -68,7 +68,7 @@ jobs:
           zip -r "$ZIP_NAME" . \
             -x '*.DS_Store' '*/.DS_Store' \
                '.claude/*' '.roadmap-source/*' \
-               'CLAUDE.md' 'Spec/*' 'Spec' 'RoadMap/*' 'RoadMap' 'NEXT_SESSION_PROMPT.md' 'PROJECT_ROADMAP.md' 'PROJECT_ROADMAP.ru.md' \
+               'AGENTS.md' 'Spec/*' 'Spec' 'RoadMap/*' 'RoadMap' 'NEXT_SESSION_PROMPT.md' 'PROJECT_ROADMAP.md' 'PROJECT_ROADMAP.ru.md' \
                'Documentation/*' 'Documentation' \
                'published/*' 'published' \
                'MP publication/*' 'MP publication' \
