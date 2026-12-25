@@ -1,5 +1,5 @@
 // @ts-check
-/** Common server constants — fork-agnostic. Per-fork values live in branding.js. */
+/** Common server constants. Application name and brand values live in branding.js. */
 
 export const SERVER_NAME = 'sprint-planner-mcp';
 /** Minimum plugin version (= contract version) the server is built against. */
