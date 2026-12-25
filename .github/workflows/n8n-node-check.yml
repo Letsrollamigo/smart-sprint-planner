@@ -1,6 +1,6 @@
 # Checks the n8n node (Integrations/n8n-node) in the planner repository: the shared layer matches the MCP server,
-# tests, lint and the tarball contents. Nothing is published from here — the node is mirrored to its own repository
-# (Letsrollamigo/n8n-nodes-smart-sprint-planner), which publishes to npm with provenance on a vX.Y.Z tag.
+# tests, lint and the tarball contents. Nothing is published from here — the node is published from its own repository
+# (Letsrollamigo/n8n-nodes-smart-sprint-planner, connected as a git submodule) on a vX.Y.Z tag with npm provenance.
 name: n8n node checks
 
 on:

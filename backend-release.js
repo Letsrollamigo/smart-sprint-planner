@@ -25,7 +25,7 @@
 
 var core = require('./backend-core.js');
 
-/* Фиксированные таксономии (нейтрально, оба форка). */
+/* Фиксированные таксономии (нейтральные имена). */
 var RELEASE_KIND   = ['release', 'hotfix'];
 var RELEASE_SOURCE = ['internal', 'vendor'];
 var RELEASE_STATUS = ['planned', 'prep', 'work', 'released', 'cancelled']; // хранимые (без derived overdue)

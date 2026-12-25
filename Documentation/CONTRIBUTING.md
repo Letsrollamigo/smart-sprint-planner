@@ -40,7 +40,6 @@ widgets/main/i18n/                — 15 language JSON files
 tests/unit/                       — unit suite (pure functions, view-models)
 tests/golden/                     — jsdom DOM/view-model snapshot suite
 tests/arch/                       — architecture fitness checks (+ module-registry.json)
-tests/mirror/                     — cross-fork parity (maintainer-only; needs the sibling fork)
 ```
 
 > **Note:** the public release ships the pre-built `widgets/main/main.js` bundle and the `widgets/main/src/` sources. After editing sources, always rebuild (`npm run build`) and commit the regenerated bundle. For substantial frontend changes, please open an issue first to coordinate.
@@ -61,7 +60,7 @@ The widget is tested at deterministic layers on Node's built-in runner — **no 
 - `npm run test:unit` — pure functions, view-models, parsers, backend helpers.
 - `npm run test:golden` — serialized DOM / view-model **snapshots** of every view, rendered in a jsdom host. This grid is your main interface: a snapshot diff is the clearest description of what your change does to the UI.
 - `node --test tests/arch/*.test.js` — architecture fitness (module size, star-topology, state localization, registry completeness).
-- `npm test` (unit + golden) is the green bar for any clone; `npm run gate` adds arch + cross-fork mirror (the mirror check needs a private sibling fork, so it's maintainer-only).
+- `npm test` (unit + golden) is the green bar for any clone; `npm run gate` adds the architecture checks.
 
 **Regenerating snapshots — by name, with justification:**
 

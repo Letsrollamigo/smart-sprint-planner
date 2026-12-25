@@ -594,8 +594,8 @@ function buildSpoiler(rec, idx, deps) {
     if (vm.hasExtTicket) {
       cols.push({ id: 'externalTicketId', title: T('thExternalTicketId'), sortable: false, className: 'td-hist-ext', getValue: _vmCell });
     }
-    /* ssp-col-title — хук ширины/кегля «Название» (#42 v2.3.2); в другом форке
-       истории этого хука нет — легитимное межфорковое расхождение (DIFF_MAP). */
+    /* ssp-col-title — хук ширины/кегля «Название» (#42 v2.3.2); класс ставится
+       только колонке title. */
     cols.push({ id: 'title', title: T('histColTitle'), sortable: false, className: 'td-title ssp-col-title', getValue: _vmCell });
     cols.push({ id: 'priority', title: T('histColPriority'), sortable: false, className: 'td-hist-narrow', getValue: _vmCell });
     if (vm.hasXPri) {

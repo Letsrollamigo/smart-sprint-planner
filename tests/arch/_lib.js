@@ -142,7 +142,7 @@ function publishedBridges(src) {
   return set;
 }
 
-/* Классификация моста по СЛОЮ (fork-agnostic — по суффиксу без __SCBT_/__SSP_).
+/* Классификация моста по СЛОЮ (по суффиксу, префикс __<NS>_ отбрасывается).
    leaf-слои (infra/pure/i18n) может тянуть кто угодно; domain — нет (только через core deps). */
 const INFRA_SUFFIX = new Set([
   'ICONS', 'TABLE', 'DATEPICKER', 'RADIO', 'CHECKBOX', 'INPUT', 'SELECT',

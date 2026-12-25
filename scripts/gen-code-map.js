@@ -3,9 +3,8 @@
  * без серии grep'ов (каталоги с подписями, модули фронта по слоям с назначением и мостами,
  * бэкенд с таблицей эндпоинтов, ручной индекс «где что»).
  *
- * Копия скрипта живёт в ОБОИХ форках (fork-agnostic: префикс мостов из package.json,
- * per-fork подписи каталогов — необязательный scripts/code-map.notes.json). Править синхронно:
- * парити-гейт tests/mirror на scripts/ не распространяется.
+ * Префикс мостов выводится из core.js; необязательные подписи каталогов —
+ * scripts/code-map.notes.json.
  *
  * Запуск из корня репо:
  *   node scripts/gen-code-map.js          # перегенерировать карту
@@ -27,7 +26,7 @@ const OUT = path.join(ROOT, 'Documentation', 'CODE_MAP.md');
 const reg = require(path.join(ROOT, 'module-registry.json'));
 const lib = require(path.join(ROOT, 'tests', 'arch', '_lib.js'));
 const SRC = 'widgets/main/src';
-/* Префикс мостов window.__<NS>_* — самый частый в core.js (форки: SCBT / SSP), не литералом. */
+/* Префикс мостов window.__<NS>_* — самый частый в core.js; в литерал не зашит. */
 const NS = (() => {
   const cnt = {};
   for (const m of fs.readFileSync(path.join(ROOT, SRC, 'core.js'), 'utf8').matchAll(/window\.__([A-Z0-9]+)_/g)) cnt[m[1]] = (cnt[m[1]] || 0) + 1;
@@ -35,10 +34,10 @@ const NS = (() => {
 })();
 const BRIDGE = '__' + NS + '_';
 
-/* ── Ручная часть 1: подписи каталогов и корневых файлов (нейтральная проза, общая для форков).
-   Ключ с '/' — каталог, ключ с '*' — группа файлов по маске. Каталог на диске без подписи
+/* ── Ручная часть 1: подписи каталогов и корневых файлов (нейтральная проза).
+   Ключ с '/' — каталог, ключ с '*' — группа файлов по маске. Каталог репозитория без подписи
    печатается с пометкой «без подписи» (видно, что словарь отстал); подпись без каталога
-   молча пропускается (корни форков различаются). Per-fork дополнения — code-map.notes.json. */
+   молча пропускается (набор каталогов со временем меняется). Дополнения — code-map.notes.json. */
 const NOTES = {
   'backend-*.js': 'бэкенд приложения: HTTP-обработчики (extensionEndpoints), исполняются внутри YouTrack; core = общие гейты, валидаторы, миграции; остальные — по фичам',
   'workflow-*.js': 'правила workflow YouTrack (Issue.onChange): агрегации, подтяжка состояния родителя, запрет контейнера; общая инфраструктура — workflow-common.js',
@@ -70,33 +69,27 @@ const NOTES = {
   'widgets/main/lib/': 'вендоренные библиотеки экспорта (pdfmake, xlsx) с лицензиями',
   'schema/': 'whitelists.json — источник allow-list ключей схемы, синхронизируется в бэкенд скриптом',
   'scripts/': 'сборка и гейты: whitelists, иконки, Ring-CSS, реестр модулей, карта кода, release-check, деплой на стенд',
-  'tests/': 'node --test: unit, golden, arch, mirror, fixtures',
+  'tests/': 'node --test: unit, golden, arch, fixtures',
   'tests/arch/': 'architecture fitness: ратчеты LOC, топология, полнота реестра, актуальность карты кода',
   'tests/golden/': 'характеризационные тесты со снимками (.snap)',
   'tests/unit/': 'юнит-тесты бэкенда и чистых функций',
   'tests/fixtures/': 'фикстуры снимков схемы по версиям-границам, моки YouTrack',
-  'tests/mirror/': 'парити форков: список fork-identical файлов',
   'tests/screenshots/': 'локальные кадры смоуков (не в git)',
   'Documentation/': 'документация: CHANGELOG, SECURITY (матрица доступа), гайды, эта карта',
-  'Spec/': 'спеки и планы фич',
-  'Prompts/': 'бутстрап-промпты сессий',
-  'Roadmap/': 'заглушки-указатели на общую дорожную карту',
-  'RoadMap/': 'заглушки-указатели на общую дорожную карту',
   'Integrations/': 'контракт внешних клиентов (OpenAPI), гайд подключения, материалы по модели прав; mcp-server/ — MCP-сервер для ИИ-агентов поверх контракта; n8n-node/ — нода n8n к планеру (свой npm-пакет, общий слой — копия сервера)',
   'design/': 'зеркало дизайн-системы: карточки UI на Ring CSS',
   'tools/': 'служебные скрипты вне рантайма',
-  'docs/': 'опубликованная документация со скриншотами',
+  'docs/': 'публичная документация: руководства со скриншотами; workflow/ и templates/ — SDD-кит (роли, гейты, шаблоны артефактов)',
   'marketplace-screenshots/': 'кадры для витрины Marketplace',
-  'MP publication/': 'материалы публикации на Marketplace',
   'NOTICE.md': 'уведомления о лицензиях вендоренных библиотек',
-  'SECURITY.md': 'политика безопасности и матрица доступа',
-  'LICENSE.md': 'лицензия',
-  'NEXT_SESSION_PROMPT.md': 'промпт следующей сессии (legacy-расположение; канон — соседний каталог общих промптов)',
+  'AGENTS.md': 'правила работы агента в репозитории: окружение проекта и вход в SDD-workflow',
+  'n8n-nodes-smart-sprint-planner/': 'репозиторий ноды n8n (git submodule): содержимое Integrations/n8n-node плюс файлы публикации в npm',
+  'openspec/': 'корпус спек: specs/<домен>/spec.md — контракт поведения системы, коммитится вместе с кодом',
   'assets/': 'графика витрины',
 };
 
-/* ── Ручная часть 2: индекс «где что». Пути относительно корня; 'a|b' — первый существующий
-   (форки расходятся именами доков); '?path' — необязательный (есть не в каждом форке).
+/* ── Ручная часть 2: индекс «где что». Пути относительно корня; 'a|b' — первый существующий;
+   '?path' — необязательный.
    Несуществующий обязательный путь роняет генерацию и --check. */
 const WHERE = [
   ['Optimistic lock: rev слотов, 409 rev_conflict, baseRev', ['backend-core.js', SRC + '/data/youtrack-api.js', SRC + '/domain/sprint-store.js']],
@@ -131,7 +124,7 @@ const WHERE = [
   ['Экспорт в Excel и PDF', [SRC + '/domain/excel-export.js', SRC + '/pure/reporting-export-pure.js', 'widgets/main/lib/']],
   ['Точки версии и релизный гейт', ['manifest.json', 'package.json', 'backend-core.js', SRC + '/core.js', 'scripts/release-check.sh']],
   ['Сборка: esbuild, вендоринг React и Ring, иконки', ['package.json', SRC + '/react/vendor.js', 'scripts/build-icons.js', 'scripts/extract-ring-subset.js']],
-  ['Арх-гейты: реестр модулей, ратчеты, парити форков', ['module-registry.json', 'tests/arch/', '?tests/mirror/']],
+  ['Арх-гейты: реестр модулей, ратчеты', ['module-registry.json', 'tests/arch/']],
   ['Деплой на тест-стенд', ['scripts/stand-deploy.sh']],
 ];
 
@@ -170,8 +163,8 @@ function headline(rel) {
   return esc(first);
 }
 
-/* Карта описывает репозиторий: игнорируемое git'ом (локальные промпты, спеки, кадры смоуков)
-   не печатается — иначе карта публичного форка перечисляла бы то, чего нет в клоне, и --check
+/* Карта описывает репозиторий, а не рабочий каталог: игнорируемое git'ом (локальные материалы,
+   кадры смоуков) не печатается, иначе карта перечисляла бы то, чего нет в клоне, и --check
    на чистом клоне краснел бы. Отслеживаемые файлы check-ignore не отдаёт никогда. */
 function gitIgnored(rels) {
   try {
@@ -181,12 +174,31 @@ function gitIgnored(rels) {
     return new Set();   /* код 1 — ничего не игнорируется; 128 — не git-репозиторий: без фильтра */
   }
 }
+/* Раздел 1 берётся из индекса git, а не с диска: пустой локальный каталог или не
+   инициализированный в checkout submodule меняли бы карту, и --check краснел то в чистом
+   клоне, то в worktree. Множество содержит файлы и все каталоги до них; gitlink submodule
+   входит как имя пути. */
+function trackedNames() {
+  try {
+    const out = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const names = new Set();
+    for (const p of out.split('\0').filter(Boolean)) {
+      const parts = p.split('/');
+      for (let i = 1; i <= parts.length; i++) names.add(parts.slice(0, i).join('/'));
+    }
+    return names;
+  } catch (e) {
+    return null;   /* 128 — не git-репозиторий: без фильтра */
+  }
+}
+const TRACKED = trackedNames();
 function listDir(rel) {
   const entries = fs.readdirSync(path.join(ROOT, rel), { withFileTypes: true })
     .filter((d) => !d.name.startsWith('.') && !SKIP_DIRS.has(d.name));
   const ignored = gitIgnored(entries.map((d) => (rel ? rel + '/' : '') + d.name));
   return entries
     .filter((d) => !ignored.has((rel ? rel + '/' : '') + d.name))
+    .filter((d) => !TRACKED || TRACKED.has((rel ? rel + '/' : '') + d.name))
     .map((d) => ({ name: d.name, dir: d.isDirectory() }))
     .sort((a, b) => (a.dir !== b.dir ? (a.dir ? -1 : 1) : a.name.localeCompare(b.name, 'en')));
 }

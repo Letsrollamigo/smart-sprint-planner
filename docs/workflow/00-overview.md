@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart LR
-    A[Задача YouTrack] --> B[Specify]
+    A[Задача из трекера] --> B[Specify]
     B --> G1{{G1 спека}}
     G1 --> C[Plan]
     C --> G2{{G2 план}}

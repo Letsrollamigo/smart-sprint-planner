@@ -1,0 +1,3 @@
+[submodule "n8n-nodes-smart-sprint-planner"]
+	path = n8n-nodes-smart-sprint-planner
+	url = https://github.com/Letsrollamigo/n8n-nodes-smart-sprint-planner.git

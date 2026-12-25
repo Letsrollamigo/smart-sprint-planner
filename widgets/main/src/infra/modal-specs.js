@@ -256,7 +256,7 @@ function openImportReplaceConfirm(deps) {
   });
 }
 
-/* #112 — модалка напоминаний (секции по модулям, макет design/mirror/reminders/modal.html).
+/* #112 — модалка напоминаний (секции по модулям).
    Тело — React-компонент remindersBody (modal-bodies.jsx), VM готовит pure/reminders-pure.js.
    onClose зовётся ровно один раз на любое закрытие (крестик/Esc/backdrop/«Закрыть»/«Перейти» через
    handle.close) — контроллер пишет штамп «показано сегодня». В отличие от прочих фабрик ВОЗВРАЩАЕТ

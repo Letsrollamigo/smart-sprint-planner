@@ -40,7 +40,6 @@ widgets/main/i18n/                — JSON-файлы для 15 языков
 tests/unit/                       — unit-набор (pure-функции, view-models)
 tests/golden/                     — golden-набор jsdom-снапшотов DOM/view-model
 tests/arch/                       — architecture fitness checks (+ module-registry.json)
-tests/mirror/                     — межфорковый паритет (maintainer-only; нужен sibling-форк)
 ```
 
 > **Важно:** в публичный релиз попадает собранный `widgets/main/main.js` И исходники `widgets/main/src/`. После правки исходников всегда пересобирайте (`npm run build`) и коммитьте регенерированный бандл. Для крупных фронтенд-изменений сначала откройте issue для координации.
@@ -61,7 +60,7 @@ tests/mirror/                     — межфорковый паритет (mai
 - `npm run test:unit` — pure-функции, view-models, парсеры, бэкенд-хелперы.
 - `npm run test:golden` — сериализованные **снапшоты** DOM / view-model каждого вида, отрисованные в jsdom-хосте. Эта сетка — ваш основной интерфейс: diff снапшота — самое точное описание того, что ваше изменение делает с UI.
 - `node --test tests/arch/*.test.js` — architecture fitness (размер модулей, топология «звезды», локализация стейта, полнота реестра).
-- `npm test` (unit + golden) — зелёная планка для любого клона; `npm run gate` добавляет arch + межфорковый mirror (mirror требует приватный sibling-форк → maintainer-only).
+- `npm test` (unit + golden) — зелёная планка для любого клона; `npm run gate` добавляет архитектурные проверки.
 
 **Регенерация снапшотов — поимённо, с обоснованием:**
 

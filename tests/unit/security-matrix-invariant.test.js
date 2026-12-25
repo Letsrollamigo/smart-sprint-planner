@@ -8,9 +8,8 @@
  * Рассинхрон в любую сторону — красный. Роли по строкам не сверяются (семантика
  * веток не извлекается из кода автоматически) — за ними следит authz-67.test.js.
  *
- * Файлы: Documentation/SECURITY.md (в одной редакции) или Documentation/SECURITY.ru.md (в другой)
- * + .github/SECURITY.md. Тест берёт все существующие из списка кандидатов —
- * файл теста fork-identical.
+ * Файлы: Documentation/SECURITY.md, Documentation/SECURITY.ru.md, .github/SECURITY.md.
+ * Тест берёт все существующие из списка кандидатов.
  *
  * Запуск: node --test 'tests/unit/security-matrix-invariant.test.js'. */
 
@@ -62,7 +61,7 @@ function parseRows(block, file) {
 
 function diff(a, b) { return [...a].filter((x) => !b.has(x)).sort(); }
 
-/* ── файлы-кандидаты (per-fork) ──────────────────────────────────────────── */
+/* ── файлы-кандидаты ──────────────────────────────────────────── */
 
 const CANDIDATES = [
   'Documentation/SECURITY.md',      // редакция с одним файлом (RU)

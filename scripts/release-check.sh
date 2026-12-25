@@ -3,12 +3,12 @@
 # release-check.sh — предрелизная проверка консистентности версии.
 #
 # Сверяет, что presentation-версия совпадает во всех точках объявления,
-# что имена zip-архивов соответствуют версии, и (community) что бейджи в
-# README не отстали от факта. Возвращает ненулевой код при любом ЖЁСТКОМ
+# что имена zip-архивов соответствуют версии, и что бейджи в README
+# не отстали от факта. Возвращает ненулевой код при любом ЖЁСТКОМ
 # рассогласовании (CI-friendly); мягкие замечания — предупреждения.
 #
-# Форк определяется автоматически по "name" в package.json:
-#   smart-sprint-planner → community (плюс проверка бейджей README)
+# Имя пакета читается из package.json ("name"):
+#   smart-sprint-planner → дополнительно проверяются бейджи README
 #
 # НЕ путать с backend CURRENT_PLUGIN_VERSION (schema-маркер) — он бампается
 # только при schema-change и здесь намеренно не проверяется.
@@ -74,10 +74,10 @@ else
   warn "тег v$PKG_VER ещё не создан (создать после прохождения проверки)"
 fi
 
-# ── бейджи README (только community) ──────────────────────────────────────────
+# ── бейджи README ──────────────────────────────────────────
 case "$NAME" in
   smart-sprint-planner)
-    echo "— бейджи README (community) —"
+    echo "— бейджи README —"
     # Бейджи динамические (shields.io) — версию подтягивают сами из GitHub/Marketplace,
     # сверять с $PKG_VER нечего; проверяем только присутствие URL в обоих README.
     if grep -q "img.shields.io/github/v/release/" README.md; then
@@ -99,13 +99,13 @@ case "$NAME" in
     fi
     ;;
   *)
-    warn "неизвестное имя форка '$NAME' — проверка бейджей пропущена"
+    warn "неизвестное имя пакета '$NAME' — проверка бейджей пропущена"
     ;;
 esac
 
 # ── v3.21.0 (#69 R2) — ленивый recharts-чанк в marketplace-зипе ─────────────────
 # У всех чартов есть фолбэк: без чанка в зипе отчётность молча деградирует навсегда — единственный страж здесь.
-MP_ZIP="../Realises SSP/MPJB/Smart-Sprint-Planner-v$PKG_VER-marketplace.zip"
+MP_ZIP="${MPJB_DIR:-dist/marketplace}/Smart-Sprint-Planner-v$PKG_VER-marketplace.zip"
 if [ -f "$MP_ZIP" ]; then
   unzip -Z1 "$MP_ZIP" | grep 'widgets/main/recharts\.chunk\.js$' >/dev/null && ok "recharts.chunk.js в marketplace-зипе (ленивый чанк отчётности)" || fail "recharts.chunk.js ОТСУТСТВУЕТ в marketplace-зипе — чарты отчётности молча уйдут в фолбэк"
 else
@@ -138,7 +138,7 @@ else
   fail "gate красный — 'npm run gate' (arch+unit+golden) не прошёл"
 fi
 
-# community: origin/main не отстал от локального тега (lockstep — сейчас local впереди origin)
+# origin/main не отстал от локального тега
 case "$NAME" in
   smart-sprint-planner)
     if git remote get-url origin >/dev/null 2>&1; then
@@ -146,7 +146,7 @@ case "$NAME" in
       if git merge-base --is-ancestor "v$PKG_VER" origin/main 2>/dev/null; then
         ok "origin/main содержит v$PKG_VER"
       else
-        warn "origin/main НЕ содержит v$PKG_VER — community отстал, нужен push"
+        warn "origin/main НЕ содержит v$PKG_VER — нужен push"
       fi
     fi
     ;;

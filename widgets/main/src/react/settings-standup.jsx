@@ -6,7 +6,7 @@ import * as React from 'react';
 import { _btnCls, MultiSelect, StateRolesTable } from './settings-shared.jsx';
 
 /* #69 R1 (строка 7) — парная константа другой редакции (паттерн #64): здесь done-пикер ЖИВ — done-канон
-   отчётности (A10/spillover); в редакции без отчётности он скрыт (`true`). DIFF_MAP §10a. */
+   отчётности (A10/spillover); без модуля отчётности он скрыт (`true`). */
 const STANDUP_DONE_PICKER_HIDDEN = false;
 
 function StandupSection(props) {

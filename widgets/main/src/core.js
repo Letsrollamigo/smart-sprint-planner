@@ -3,7 +3,7 @@
    Все доменные слои вынесены в модули widgets/main/src/*.js (Фаза 1–5 декомпозиции).
    Здесь остаются: стейт-декларации, deps-фабрики, делегаторы к модулям, бутстрап и оркестраторы.
    ⚠️ Новый код идёт в МОДУЛЬ, не сюда. Добавление функции/состояния в ядро завалит tests/arch/
-   (architecture fitness functions — Spec/ARCH_FITNESS_FUNCTIONS_SPEC.md). */
+   (architecture fitness functions). */
 (function () {
   'use strict';
 
@@ -1941,7 +1941,7 @@
      Стейт-var'ы (_settings/_activeProjectKey/_projectDisplayName/_globalProjects/
      _pendingShareParams/_urlSyncEnabled/_lang/_host) — за state-аксессорами (их трогают
      init-restore/detect-режима и share-deps). _NO_PROJECT_SENTINEL — object-ref (init-catch
-     сверяет идентичность). LS-ключ last-used per-fork → core-dep литерал.
+     сверяет идентичность). LS-ключ last-used с именем приложения → core-dep литерал.
      Делегаторы: внешне-вызываемые init (_initGlobalProjectSelection/_renderProjectSettingsPage/
      _syncAclFireAndForget) + golden-входы; _getLastProjectKey/_setLastProjectKey приватны модулю. */
   var PROJECT_NAV = (typeof window !== 'undefined' && window.__SSP_PROJECT_NAV) || {};
@@ -2006,7 +2006,7 @@
 
   /* ═══ #36 Share-URL (deep-link + handoff) ═══════════════════════════════
      Вынесено в share-controller.js (Фаза 5 слайс 2, коммит В) за мост
-     window.__SSP_SHARE_CTRL (⚠️ _SHARE_APP_PATH per-fork — DIFF_MAP §9);
+     window.__SSP_SHARE_CTRL (⚠️ _SHARE_APP_PATH содержит имя приложения);
      golden-контракты — permissions-share.golden.test.js (идут через эти
      делегаторы). Deps-фабрика per-call: стейт share-цепочки (_host/_mode/
      _urlSyncEnabled/проект/спринт/_ytBase/_sprint/_history) остаётся в

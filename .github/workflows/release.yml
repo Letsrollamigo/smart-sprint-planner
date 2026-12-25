@@ -67,17 +67,22 @@ jobs:
           ZIP_NAME="Smart-Sprint-Planner-${{ steps.version.outputs.tag }}.zip"
           zip -r "$ZIP_NAME" . \
             -x '*.DS_Store' '*/.DS_Store' \
-               '.claude/*' '.roadmap-source/*' \
-               'AGENTS.md' 'Spec/*' 'Spec' 'RoadMap/*' 'RoadMap' 'NEXT_SESSION_PROMPT.md' 'PROJECT_ROADMAP.md' 'PROJECT_ROADMAP.ru.md' \
+               '*/i18n/en.json' '*/i18n/ru.json' \
+               'AGENTS.md' \
                'Documentation/*' 'Documentation' \
-               'published/*' 'published' \
-               'MP publication/*' 'MP publication' \
-               'node_modules/*' 'package*.json' 'playwright.config.js' \
+               'docs/*' 'docs' \
+               'Integrations/*' 'Integrations' \
+               'assets/*' 'assets' \
+               'openspec/*' 'openspec' \
+               'tools/*' 'tools' \
+               'n8n-nodes-smart-sprint-planner/*' 'n8n-nodes-smart-sprint-planner' \
+               'work/*' 'work' '.worktrees/*' '.worktrees' 'agent-stack/*' 'agent-stack' \
+               'node_modules/*' 'package*.json' \
                'tests/*' 'widgets/main/src/*' \
                'schema/*' 'schema' 'scripts/*' 'scripts' \
                'playwright-report/*' 'test-results/*' \
-               '.git/*' '.github/*' \
-               'USER-GUIDE.pdf' '*.pdf'
+               '.git/*' '.github/*' '.gitmodules' '.gitignore' \
+               'module-registry.json' 'jsconfig.json'
           ls -la "$ZIP_NAME"
           echo "name=$ZIP_NAME" >> "$GITHUB_OUTPUT"
 

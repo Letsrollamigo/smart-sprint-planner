@@ -12,9 +12,9 @@
  * подхватывается, паттерн recording-тоста слайса 1). Навигация хоста (#36) —
  * recording-стаб _host.navigation; SHARE_URL_PURE — настоящий модуль.
  *
- * ⚠️ Снапшоты share-href-contract/share-onclick-contract фиксируют per-fork
- * _SHARE_APP_PATH (DIFF_MAP §9): путь различается именем приложения —
- * зеркалятся sed-заменой имени приложения ДО namespace-префиксов.
+ * ⚠️ Снапшоты share-href-contract/share-onclick-contract фиксируют
+ * _SHARE_APP_PATH: путь содержит имя приложения из manifest.json —
+ * при переименовании приложения снапшоты переснимаются.
  */
 'use strict';
 

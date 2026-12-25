@@ -1,6 +1,6 @@
 /* release-state-preview.jsx — #48 R2.3 body-компонент модалки «Смена состояний» (СТРОГО Ring UI).
    Регистрируется в реестре modal-mount.jsx (registerBody('releaseStatePreview')), открывается
-   release-controller.openStatePreview. Макет design/mirror/release/state-preview.html:
+   release-controller.openStatePreview. Состав:
    чекбокс-таблица «задача → текущее → целевое» (bespoke, как pickPicker), per-row Ring Select
    целевого состояния (US-R2-06), пометки-чипы рассинхрон/недостижимо (D-F), футер
    «Применить к отмеченным (N)». После применения модалка ЖИВА: применённые становятся

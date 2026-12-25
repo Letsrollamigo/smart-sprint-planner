@@ -1,7 +1,7 @@
 /* release-pick.js — #48 R1.4 подбор задач YouTrack в релиз (строго Ring UI).
    Переиспользует generic-компонент pickPicker (react/modal-bodies.jsx, registerBody), а
    слой поиска РЕПЛИЦИРОВАН здесь (fetchYouTrack('issues') + search/assist, скоуп активного
-   проекта) — pick.js НЕ трогаем (golden/fork-identical; ADR-001 изоляция; ~40 строк
+   проекта) — pick.js НЕ трогаем (golden; ADR-001 изоляция; ~40 строк
    дублирования search = осознанный трейд-офф, YAGNI на общий util до 3-го консюмера).
 
    R1.4a: выбор задач → добавление idReadable в release.issues (POST полного блоба) →

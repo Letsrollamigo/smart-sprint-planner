@@ -14,9 +14,9 @@
    _sprint/_history) остаётся в монолите — get-аксессоры читаются строго в момент
    вызова (init-restore переключает _urlSyncEnabled уже после install модуля).
 
-   ⚠️ _SHARE_APP_PATH — per-fork константа (DIFF_MAP §9): различается ИМЕНЕМ
-   приложения между форками, а не только префиксом — зеркалится sed-заменой
-   имени приложения ДО namespace-префиксов; дифф зоны при зеркале обязателен. */
+   ⚠️ _SHARE_APP_PATH содержит ИМЯ приложения (см. manifest.json): при переименовании
+   приложения поправить константу и переснять golden-снапшоты
+   share-href-contract / share-onclick-contract (tests/golden/permissions-share). */
 'use strict';
 
 var SHARE_URL_PURE = (typeof window !== 'undefined' && window.__SSP_SHARE_URL_PURE) || {};
@@ -201,7 +201,7 @@ function _buildShareHref(deps, target) {
    проект можно единственным способом: открыть в нём планер. Вкладка адресуется парой
    «имя приложения : display-имя виджета» (не key). Форма адреса одна на все линейки
    (#111 — проба версии инстанса снята: форма со /settings ломала 2026.1).
-   ⚠️ _PROJECT_WIDGET_TAB — per-fork константа (DIFF_MAP §9), как и _SHARE_APP_PATH выше. */
+   ⚠️ _PROJECT_WIDGET_TAB содержит имя приложения из manifest.json, как и _SHARE_APP_PATH выше. */
 var _PROJECT_WIDGET_TAB = 'smart-sprint-planner:Smart Sprint Planner';
 /* Promise<string|null> — null, если базы/ключа нет или чистое ядро недоступно.
    Промис сохранён ради контракта потребителя (project-nav ждёт адрес асинхронно). */

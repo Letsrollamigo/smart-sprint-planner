@@ -5,7 +5,7 @@
 ## Идентификатор задачи
 
 - Gitea Issues и GitHub: `#<номер>`, например `#25`. В именах веток и коммитов — `#25`.
-- YouTrack: ключ проекта, например `scbt1CZKF-1234`.
+- YouTrack: ключ проекта, например `DEMO-1234`.
 - В документах и шаблонах используется общее обозначение `TASK-ID`.
 
 ## Ветки
@@ -16,7 +16,7 @@
 | Исправление дефекта | `fix/<TASK-ID>-<slug>` | `fix/25-duplicate-payment` |
 | Документация | `docs/<TASK-ID>-<slug>` | `docs/25-runbook` |
 | Служебное | `chore/<TASK-ID>-<slug>` | `chore/25-deps` |
-| Задача внутри эпика | `task/<TASK-ID>-<N>-<slug>` | `task/scbt1CZKF-1234-2-payment-handler` |
+| Задача внутри эпика | `task/<TASK-ID>-<N>-<slug>` | `task/DEMO-1234-2-payment-handler` |
 
 Правила:
 1. `slug` — 2–4 слова латиницей через дефис, нижний регистр.

@@ -1,5 +1,5 @@
 // @ts-check
-/** PER-FORK: единственный файл с именем приложения и брендом. Всё остальное в src/ одинаково в обоих форках. */
+/** Единственный файл с именем приложения и брендом. Всё остальное в src/ от бренда не зависит. */
 export default {
   appId: 'smart-sprint-planner',
   productName: 'Smart Sprint Planner',

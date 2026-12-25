@@ -9,12 +9,12 @@
  *
  * Что НЕ переносим (осознанно): топология слоёв (B/C) и state-baseline — они построены
  * на window.__-мостах; бэкенд использует require, мостов нет → сигнал был бы пустым.
- * Числа в registry.backend/_meta.budgets.backend — per-fork (форки дрейфят), правятся вручную в каждом форке.
+ * Числа в registry.backend/_meta.budgets.backend правятся вручную вместе с кодом.
  *
  * WF1/WF2 (R3c, v3.7.0): та же дисциплина на workflow-*.js. Общая инфраструктура вынесена
  * в workflow-common.js (sibling-require), правила require'ят её — ратчет фиксирует ужатие
  * и ловит регресс «правило снова обросло локальной копией». registry.workflow и
- * _meta.budgets.workflow — per-fork; WF1 с #69/23 — агрегат Σ.
+ * _meta.budgets.workflow — то же правило; WF1 с #69/23 — агрегат Σ.
  */
 'use strict';
 const { test } = require('node:test');
@@ -103,7 +103,7 @@ test('WF2 — реестр полон: каждый workflow-*.js имеет з�
    схемы, проекции, определения), mcp-i18n.js (словарь) и однострочные mcp-tool-<имя>.js (файл на
    инструмент — требование YouTrack; соответствие файлов определениям — tests/unit/mcp-tools.test.js).
    Свой агрегат _meta.budgets.mcp вне BE1 (⚖ владелец 2026-09-23); реестр mcp.modules — без
-   однострочников. Числа per-fork. */
+   однострочников. Числа правятся вручную. */
 function listMcpModules() {
   return fs.readdirSync(ROOT).filter((f) => /^mcp-.*\.js$/.test(f)).sort();
 }

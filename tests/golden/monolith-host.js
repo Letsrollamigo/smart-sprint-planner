@@ -1,6 +1,6 @@
 /**
  * Golden-master host: исполняет НАСТОЯЩИЙ core.js в jsdom-песочнице
- * под node --test (Фаза 2 программы декомпозиции, MONOLITH_REFACTOR_STRATEGY §4.2).
+ * под node --test (Фаза 2 программы декомпозиции).
  *
  * Принципы:
  *   - Файл монолита НЕ модифицируется: хук доступа инжектируется в копию
@@ -324,7 +324,7 @@ function createHost(opts) {
   /* #137 — фоновый автосейв черновика мимо моков apiPost. draft-store через 300 мс после
      draftSet/markDirty (800 + 300 у draftSaveDebounced) шлёт POST draft {data}, после
      syncWorkingDraftFromMemory — POST working-drafts {data}. Моки тестов пишут в журнал ВСЕ
-     POST, и под нагрузкой CPU (параллельный npm test двух форков) фоновый вызов успевал в
+     POST, и под нагрузкой CPU (параллельный прогон тестов) фоновый вызов успевал в
      срез журнала (#136 wireRolePanel, excluded-view #121). Здесь он отвечает успехом, не
      доходя до мока: продукт ведёт себя как при принятом POST, журнал видит только то, что
      тест вызвал сам. Явные draft?action=clear и working-drafts?action=delete проходят.

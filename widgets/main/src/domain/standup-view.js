@@ -288,7 +288,7 @@ function _populateStandupRoleSel(deps) {
        (чистая keyed-модель, персист sprint-data);
      • assignee — только для текущей роли через _currentRolePP + saveCurrentRoleState
        (канон-персист). Для не-текущей роли assignee не мутируем (избегаем tangled
-       personalPlanning-персиста — техдолг в COMMON_ROADMAP).
+       personalPlanning-персиста — известный техдолг).
    68-7 — режим «Все роли»: последовательный обход активных ролей с настроенным
    userField (fieldName обязателен для handler'а; ≤9 запросов по клику), один общий
    persist sprint-data + render + тост после всех. */

@@ -6,8 +6,8 @@
 
    🔴 Правило проекта (раздел CSS / UI): контролы —
    строго Ring vendored (`Input`/`Select`/`DatePicker`), нативка только как null-fallback для
-   test-env без SSP_VENDORED (канон capacity-view.jsx). Layout под макет
-   design/mirror/release/create-modal.html. Представители — union членов групп-кандидатов
+   test-env без SSP_VENDORED (канон capacity-view.jsx). Представители —
+   union членов групп-кандидатов
    (грузит release-controller → props.managerOptions/engineerOptions). */
 
 import * as React from 'react';

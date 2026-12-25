@@ -3,8 +3,8 @@
    зовёт мост mountAt(host, vm) / unmountAt(host). Канон — capacity-view.jsx.
 
    🔴 Правило проекта (раздел CSS / UI): контролы Ring; статус-бейдж/чипы — <span> с CSS-классом
-   (в vendored-сабсете нет Tag/Badge — как капасити). Дизайн карточки — design/mirror/release/
-   planned-card.html (H1-H7 + reps; светофор/дерево/действия — R1.4/R3/R1.5, за фичами). */
+   (в vendored-сабсете нет Tag/Badge — как капасити). Карточка: H1-H7 + reps;
+   светофор/дерево/действия — R1.4/R3/R1.5, за фичами. */
 
 import * as React from 'react';
 import { RingIcon } from './settings-shared.jsx';
@@ -47,8 +47,8 @@ function TaskLink({ url, L }) {
   );
 }
 
-/* R3.1 — светофор готовности: сегментная полоса + легенда со счётчиками (4 зоны, макет
-   design/mirror/release/planned-card.html .tl-full). readiness = {green,yellow,red,grey};
+/* R3.1 — светофор готовности: сегментная полоса + легенда со счётчиками (4 зоны).
+   readiness = {green,yellow,red,grey};
    пустой состав → не рендерим. Живой (карточка) и frozen (история из snapshot) — один компонент. */
 const _ZONES = ['green', 'yellow', 'red', 'grey'];
 function TrafficLight({ readiness, L }) {

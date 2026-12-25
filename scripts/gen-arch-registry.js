@@ -1,8 +1,8 @@
 /* scripts/gen-arch-registry.js — генератор module-registry.json (architecture fitness baseline).
  *
  * Замеряет текущее дерево widgets/main/src и пишет контракт: для каждого модуля —
- * слой/домен/LOC/state-baseline/publishes. Fork-agnostic (работает в обоих форках,
- * читает свой namespace). Запуск из корня репо:
+ * слой/домен/LOC/state-baseline/publishes. Префикс мостов в замерах отбрасывается
+ * (суффикс общий для всех мостов проекта). Запуск из корня репо:
  *   node scripts/gen-arch-registry.js                  # замеры обновить, решения сохранить
  *   node scripts/gen-arch-registry.js --reset-budgets  # пересчитать и бюджеты/baseline с нуля
  *
@@ -10,10 +10,10 @@
  * (loc, layer, state, publishes), но НЕ трогает решения, принятые руками в реестре:
  * агрегатные бюджеты `_meta.budgets`, `_meta.core.{locBudget,stateBaseline,budgetNote}`,
  * `fatCountBaseline`, `budgetNote`/`stateNote`/`layer` записей, ручные `bridgeLayers`, секции
- * `backend`/`workflow` (ведутся BE/WF-гейтами per-fork). До этой правки перегенерация
+ * `backend`/`workflow` (ведутся BE/WF-гейтами вручную). До этой правки перегенерация
  * молча сбрасывала ratchet (бюджеты ×1.12 от факта), роняла секцию workflow,
  * stateBaseline (C3) и ручные слои мостов. Сброс решений — только явным --reset-budgets.
- * Гейты A/C/D/J/BE/WF сравнивают факт с этим baseline. Подробно — Spec/ARCH_FITNESS_FUNCTIONS_SPEC.md.
+ * Гейты A/C/D/J/BE/WF сравнивают факт с этим baseline.
  */
 'use strict';
 const path = require('path');
@@ -84,7 +84,7 @@ for (const f of lib.listJsxModules()) {
 const coreLoc = lib.nonEmptyLOC(fs.readFileSync(path.join(lib.SRC, 'core.js'), 'utf8'));
 const prevCore = prevMeta.core || {};
 const _meta = {
-  note: 'Architecture baseline. Агрегатные LOC-бюджеты (_meta.budgets, ratchet-only-down по Σ секции; per-module loc — информационный замер); state-baseline и layer = контракт. Перегенерация — node scripts/gen-arch-registry.js (решения переносятся; --reset-budgets пересчитывает бюджеты/baseline). Подробно — Spec/ARCH_FITNESS_FUNCTIONS_SPEC.md.',
+  note: 'Architecture baseline. Агрегатные LOC-бюджеты (_meta.budgets, ratchet-only-down по Σ секции; per-module loc — информационный замер); state-baseline и layer = контракт. Перегенерация — node scripts/gen-arch-registry.js (решения переносятся; --reset-budgets пересчитывает бюджеты/baseline).',
   generatedBy: 'scripts/gen-arch-registry.js',
   fork: 'fork-agnostic (суффиксы без namespace-префикса)',
   // stateBaseline (C3) и записка переносятся ВСЕГДА — --reset-budgets сбрасывает только бюджеты/fat-baseline.
@@ -94,7 +94,7 @@ const _meta = {
   budgets: {
     modules: budgetFor('modules', sumModules),
     jsx: budgetFor('jsx', sumJsx),
-    // backend/workflow — Σ по секциям, которые ведутся per-fork руками (см. ниже).
+    // backend/workflow — Σ по секциям, которые ведутся руками (см. ниже).
   },
   fatThreshold: FAT,
   _fatCountNote: prevMeta._fatCountNote,
@@ -105,7 +105,7 @@ const _meta = {
 };
 if (_meta._fatCountNote === undefined) delete _meta._fatCountNote;
 
-/* Секции backend/workflow ведутся BE/WF-гейтами per-fork — переносим как есть, только
+/* Секции backend/workflow ведутся BE/WF-гейтами вручную — переносим как есть, только
    обновляем Σloc агрегата (сами loc записей правятся руками вместе с кодом). */
 const sumOf = (sec) => Object.values(sec && sec.modules || {}).reduce((a, e) => a + (e.loc || 0), 0);
 if (prev.backend) _meta.budgets.backend = budgetFor('backend', sumOf(prev.backend));

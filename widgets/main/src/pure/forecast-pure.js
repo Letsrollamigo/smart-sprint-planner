@@ -3,7 +3,7 @@
    Публикует window.__SSP_FORECAST_PURE ДО исполнения IIFE core.js
    (паттерн как capacity-pure; импортируется в index.js раньше монолита).
 
-   Модель (спека Spec/AUTO_FORECAST_40_SPEC.md §5):
+   Модель:
    • Ёмкость исполнителя на спринт (часы, из адаптера getApprovedCapacityForPerson —
      КПЕ/ставка/участие/alloc уже внутри) распределяется по дням окна ПРОПОРЦИОНАЛЬНО
      доступности дня eff = max(0, workH − absH), с дневным капом usefulHoursPerDay

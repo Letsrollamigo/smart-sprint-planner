@@ -1,5 +1,5 @@
-/* settings-reminders.jsx — секция «Уведомления» формы настроек (#112, admin-тир ⚖9; макет
-   design/mirror/reminders/settings.html): мастер-выключатель, частота показа (Ring Radio),
+/* settings-reminders.jsx — секция «Уведомления» формы настроек (#112, admin-тир ⚖9):
+   мастер-выключатель, частота показа (Ring Radio),
    модули (Ring Toggle ×3 — по одобренному макету, не RoleCheck соседних секций), «за N дн.».
    Недоступный тумблер не прячется, а подсказывает, где включить: ёмкость — при
    capacityMode ≠ 'full' (это capacityMode, не planningModel), релизы — при выключенном модуле

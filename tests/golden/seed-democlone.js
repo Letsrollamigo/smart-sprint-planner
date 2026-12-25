@@ -14,7 +14,7 @@
  * Запуск (стенд localhost:8080, задачи DEMOClone-1..8 должны существовать):
  *   YT_TOKEN=perm-... node tests/golden/seed-democlone.js
  * Переменные: YT_BASE (default http://localhost:8080), YT_PROJECT (DEMOClone).
- * Имя приложения берётся из manifest.json:name — скрипт fork-agnostic.
+ * Имя приложения берётся из manifest.json:name.
  *
  * Скрипт идемпотентен: повторный запуск перезаписывает то же состояние.
  */

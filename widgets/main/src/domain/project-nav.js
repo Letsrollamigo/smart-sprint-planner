@@ -27,8 +27,8 @@
  * (_settings/_activeProjectKey/_projectDisplayName/_globalProjects/_pendingShareParams/
  * _urlSyncEnabled/_lang/_host) — в стейт-ядре за deps.state-аксессорами (их трогают
  * init-restore/detect-режима и share-deps). _NO_PROJECT_SENTINEL — object-ref ядра (init-
- * catch сверяет идентичность). LS-ключ last-used per-fork → core-dep литерал
- * lastProjectLsKey (модуль форк-идентичен). Кросс-кластерные хуки (share/draft/i18n/
+ * catch сверяет идентичность). LS-ключ last-used с именем приложения →
+ * core-dep литерал lastProjectLsKey. Кросс-кластерные хуки (share/draft/i18n/
  * loaders/settings + chrome) — через core-делегаторы (golden-стабы их перехватывают).
  * Делегаторы выживают у внешне-вызываемых init (_initGlobalProjectSelection/
  * _renderProjectSettingsPage/_syncAclFireAndForget) + golden-входов.

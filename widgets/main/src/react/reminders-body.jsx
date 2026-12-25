@@ -10,8 +10,8 @@ const noop = () => {};
 /* Класс secondary-кнопки Ring (как _btnCls('secondary') в modal-bodies.jsx) */
 const BTN_SECONDARY = 'ring-button-button ring-button-block ring-button-heightS';
 
-/* ── remindersBody — #112 модалка напоминаний: секции по модулям (Спринты → Ёмкость → Релизы,
-   макет design/mirror/reminders/modal.html вариант А), у пункта одна кнопка «Перейти»
+/* ── remindersBody — #112 модалка напоминаний: секции по модулям (Спринты → Ёмкость → Релизы),
+   у пункта одна кнопка «Перейти»
    (props.onGo(item) → контроллер закрывает модалку и навигирует). Тексты приходят готовыми
    из pure/reminders-pure.js (pre / выделенный days / post — React-текст, не HTML). Пустой
    список — заглушка (открытие колокольчиком при нуле пунктов). S5: по колокольчику — вкладки

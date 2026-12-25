@@ -5,12 +5,13 @@
 ## 1. Каталоги и корневые файлы
 
 - `assets/` — графика витрины
-- `docs/` — опубликованная документация со скриншотами
+- `docs/` — публичная документация: руководства со скриншотами; workflow/ и templates/ — SDD-кит (роли, гейты, шаблоны артефактов)
 - `Documentation/` — документация: CHANGELOG, SECURITY (матрица доступа), гайды, эта карта
 - `Integrations/` — контракт внешних клиентов (OpenAPI), гайд подключения, материалы по модели прав; mcp-server/ — MCP-сервер для ИИ-агентов поверх контракта; n8n-node/ — нода n8n к планеру (свой npm-пакет, общий слой — копия сервера)
+- `n8n-nodes-smart-sprint-planner/` — репозиторий ноды n8n (git submodule): содержимое Integrations/n8n-node плюс файлы публикации в npm
 - `schema/` — whitelists.json — источник allow-list ключей схемы, синхронизируется в бэкенд скриптом
 - `scripts/` — сборка и гейты: whitelists, иконки, Ring-CSS, реестр модулей, карта кода, release-check, деплой на стенд
-- `tests/` — node --test: unit, golden, arch, mirror, fixtures
+- `tests/` — node --test: unit, golden, arch, fixtures
   - `arch/` — architecture fitness: ратчеты LOC, топология, полнота реестра, актуальность карты кода
   - `fixtures/` — фикстуры снимков схемы по версиям-границам, моки YouTrack
   - `golden/` — характеризационные тесты со снимками (.snap)
@@ -34,6 +35,7 @@
     - `main.js` — собранный бандл фронта (esbuild, минифицирован) — артефакт, не источник
     - `recharts.chunk.js` — ленивый чанк графиков отчётности — артефакт сборки
     - `vendored-react.chunk.js` — вендоренный React + Ring UI одним чанком — артефакт сборки
+- `AGENTS.md` — правила работы агента в репозитории: окружение проекта и вход в SDD-workflow
 - `backend-*.js` — бэкенд приложения: HTTP-обработчики (extensionEndpoints), исполняются внутри YouTrack; core = общие гейты, валидаторы, миграции; остальные — по фичам
 - `entity-extensions.json` — объявление extension-properties — слотов хранения на Project/User
 - `manifest.json` — манифест приложения YouTrack: виджеты, версия, changeNotes
@@ -197,7 +199,7 @@
 | `settings-links.jsx` | 213 | секция настроек «Связи задач» (#74). |
 | `settings-permissions.jsx` | 204 | секция «Управление правами» (#71): таблица «группа × полномочие» вместо 12 мультиселектов в трёх разных секциях. |
 | `settings-release.jsx` | 134 | секция «ReleaseSection» формы настроек (раздел «Релиз-менеджмент»). |
-| `settings-reminders.jsx` | 74 | секция «Уведомления» формы настроек (#112, admin-тир ⚖9; макет design/mirror/reminders/settings.html): мастер-выключатель, частота показа (Ring Rad… |
+| `settings-reminders.jsx` | 74 | секция «Уведомления» формы настроек (#112, admin-тир ⚖9): мастер-выключатель, частота показа (Ring Radio), модули (Ring Toggle ×3 — по одобренному … |
 | `settings-reporting.jsx` | 486 | секция «ReportingSection» формы настроек. |
 | `settings-rollup.jsx` | 88 | секция «StateRollupSection» формы настроек. |
 | `settings-shared.jsx` | 350 | общие листовые контролы и хелперы формы настроек. |
@@ -323,5 +325,5 @@
 | Экспорт в Excel и PDF | `widgets/main/src/domain/excel-export.js`, `widgets/main/src/pure/reporting-export-pure.js`, `widgets/main/lib/` |
 | Точки версии и релизный гейт | `manifest.json`, `package.json`, `backend-core.js`, `widgets/main/src/core.js`, `scripts/release-check.sh` |
 | Сборка: esbuild, вендоринг React и Ring, иконки | `package.json`, `widgets/main/src/react/vendor.js`, `scripts/build-icons.js`, `scripts/extract-ring-subset.js` |
-| Арх-гейты: реестр модулей, ратчеты, парити форков | `module-registry.json`, `tests/arch/` |
+| Арх-гейты: реестр модулей, ратчеты | `module-registry.json`, `tests/arch/` |
 | Деплой на тест-стенд | `scripts/stand-deploy.sh` |

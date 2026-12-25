@@ -30,9 +30,14 @@ Integrations/mcp-server/.env
 Integrations/n8n-node/node_modules/
 Integrations/n8n-node/dist/
 
-# Агентские конфиги текущего инструментария (хуки сессии) — наружу не утекают
-.zcode/
-
 # Артефакты задач SDD
 work/
 .worktrees/
+
+# Локальные материалы сопровождения проекта и сборочные артефакты — не публикуются
+/shared/
+/.harness-memory/
+/references/
+/releases/
+/YOUTRACK-PLUGIN-ARCHITECTURE-GUIDE.md
+/dist/

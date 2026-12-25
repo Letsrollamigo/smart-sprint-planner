@@ -979,7 +979,7 @@ function doCurrentRoleCalc(deps) {
   });
 }
 
-/* ═══ #40 — Авто-прогноз дат старта/окончания (Spec/AUTO_FORECAST_40_SPEC.md) ═══
+/* ═══ #40 — Авто-прогноз дат старта/окончания (#40) ═══
    Ядро расчёта — pure/forecast-pure.js (мост FORECAST_PURE); здесь обвязка:
    сбор входов (календарь/отсутствия по REST, ёмкость через адаптер §9) и запись
    результата в СУЩЕСТВУЮЩИЕ personalPlanning.taskAssignments[*].dateStart/dateEnd

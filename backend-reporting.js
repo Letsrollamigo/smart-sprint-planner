@@ -15,7 +15,7 @@
  * общий core settings-handler (ключи reporting* в ALLOWED/ADMIN_TIER whitelist).
  *
  * ИНВАРИАНТЫ БЕЗОПАСНОСТИ — см. шапку backend-core.js: authzGuard первым; reason-коды без
- * эха значений. Fork-agnostic (без namespace-суффиксов, как capacity/release).
+ * эха значений. Без namespace-суффиксов, как capacity/release.
  */
 
 var core = require('./backend-core.js');

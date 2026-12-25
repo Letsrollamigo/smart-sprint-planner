@@ -10,7 +10,7 @@
  * НЕ покрыто здесь (осознанно): syncWorkingDraftFromMemory приватен draft-store.js
  * (draft-сериализация → working-copy.golden матрицы restore/resume); saveRoleHistorySnapshot
  * уже зафиксирован working-copy-save-snapshot.snap; backend detectOrphanGanttIssues —
- * спека §2.3 (не экспортирован тест-only). См. Spec/PERSONALPLANNING_49_SPEC.md §5.
+ * спека §2.3 (не экспортирован тест-only).
  *
  * ⚠️ После «Варианта A» эти снимки ЛЕГИТИМНО меняются (семантика, golden diff ≠ 0):
  *   - getPP fallback-ветка → null (bugfix: кэш мёртв/неверный shape, канон = источник правды);

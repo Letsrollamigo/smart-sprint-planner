@@ -1,5 +1,5 @@
 #!/bin/sh
-# Полный gate перед push (для форка с remote — community).
+# Полный gate перед push.
 # Версионируется в дереве (tools/hooks/), ставится tools/install-hooks.sh.
 set -e
 ROOT="$(git rev-parse --show-toplevel)"

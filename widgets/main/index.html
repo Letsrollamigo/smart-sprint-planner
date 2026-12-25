@@ -188,7 +188,7 @@
     .page-header__title { font-size: 18px; font-weight: 600; }
     .page-header__sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
     .page-header__links { margin-left: auto; flex-shrink: 0; white-space: nowrap; display:flex; gap:8px; align-items:center; }
-    /* #112 — колокольчик напоминаний: бейдж-счётчик поверх иконки (макет design/mirror/reminders/bell.html, тон --primary ⚖7) */
+    /* #112 — колокольчик напоминаний: бейдж-счётчик поверх иконки (тон --primary ⚖7) */
     .ssp-reminders__bell { position: relative; }
     .ssp-reminders__count { position:absolute; top:-7px; right:-8px; min-width:17px; height:17px; padding:0 5px; border-radius:9px; background:var(--primary); color:#fff; font-size:10px; font-weight:700; line-height:17px; text-align:center; box-shadow:0 0 0 2px var(--surface, #fff); }
     /* #25 Ф1 — picker проекта в шапке (global-режим). */
@@ -1110,7 +1110,7 @@
       width: 520px !important;
       max-width: 92vw !important;
     }
-    /* #112 — модалка напоминаний (design/mirror/reminders/modal.html, вариант А): секции на левой
+    /* #112 — модалка напоминаний (вариант А): секции на левой
        предупреждающей полосе (приём wc-diff-section), выделенный счётчик дней, одна кнопка «Перейти». */
     .ssp-reminders__title { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--text); }
     .ssp-reminders__section { margin: 0 0 14px; padding-left: 10px; border-left: 3px solid var(--warn); }
@@ -1135,7 +1135,7 @@
     .ssp-reminders__del:hover { color: var(--error); background: var(--surface2); }
     .ssp-reminders__del svg { width: 14px; height: 14px; fill: currentColor; }
     .ssp-reminders__cap { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
-    /* #112 — раздел настроек «Уведомления» (design/mirror/reminders/settings.html): группы, строки модулей,
+    /* #112 — раздел настроек «Уведомления»: группы, строки модулей,
        подсказка «где включить» у недоступного тумблера, инлайн «за N дн.». */
     .ssp-reminders__group { margin: 0 0 18px; }
     .ssp-reminders__group-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 8px; }
@@ -1817,7 +1817,7 @@
     .sprint-intro-dates [data-ssp-datepicker-host] .ring-date-picker-anchor { padding: 6px 10px !important; font-size: 13px !important; }
     [data-ssp-datepicker-host].is-err .ring-date-picker-anchor { border-color: var(--error) !important; box-shadow: 0 0 0 2px rgba(224,90,106,.18); }
     [data-ssp-datepicker-host] .ring-date-picker-anchor:disabled { opacity: .45; cursor: not-allowed; }
-    /* #121 — блок «Исключённые из спринта (N)» под таблицей роли (макет design/mirror/excluded/block.html)
+    /* #121 — блок «Исключённые из спринта (N)» под таблицей роли
        и окно причины (reason-dialog.html); ниже 1330 строка складывается в три яруса; тёмная тема —
        только переменные приложения. Правила окна — под .ssp-excluded__dialog (классы задачи/отметки
        делят имя с блоком). */
@@ -1854,7 +1854,7 @@
     .ssp-excluded__dialog .ssp-excluded__cascade b { font-weight: 600; }
     .ssp-excluded__dialog .ssp-excluded__stamp { margin: -6px 0 14px; font-size: 12px; line-height: 16px; color: var(--ring-secondary-color); }
     .ssp-excluded__dialog .ssp-excluded__meta { display: flex; justify-content: flex-end; margin-top: 4px; font-size: 11px; line-height: 16px; color: var(--ring-secondary-color); font-variant-numeric: tabular-nums; }
-    /* #120 — блок «Фазы работ» (макет design/mirror/phases/params-block.html): таблица «фаза | дорожка |
+    /* #120 — блок «Фазы работ»: таблица «фаза | дорожка |
        с | → | по | пометки», одна шкала на все строки; тёмная тема — только переменные приложения. */
     .ssp-phases__block { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 16px; }
     .ssp-phases__title { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 12px; }
@@ -2312,7 +2312,7 @@
     .ssp-empty__desc  { font-size: 13px; color: var(--muted); max-width: 420px; }
     .ssp-empty__cta   { margin-top: 4px; }
 
-    /* ═══ #48 Релиз-менеджмент — карточки + форма (под design/mirror/release/*) ═══ */
+    /* ═══ #48 Релиз-менеджмент — карточки + форма ═══ */
     /* Форма создания (release-create.jsx) */
     .ssp-release-form { width: 100%; }
     .ssp-release-fld-row { margin-bottom: 12px; }

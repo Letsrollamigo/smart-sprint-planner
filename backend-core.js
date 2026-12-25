@@ -637,7 +637,7 @@ var SCHEMA_MIGRATIONS = [
   /* v3.40.0 — #112 «Напоминания»: новое свойство проекта ssp_reminders (журнал напоминаний,
      пишет только сервер) + шесть аддитивных settings-ключей reminders*. Снимки спринта и
      истории форму не меняют → миграция no-op; запись фиксирует границу схемы (пол отката
-     3.40.0: ниже ключи reminders* срезаются на чтении, журнал остаётся сиротой — SYNC_PROTOCOL §E.5). */
+     3.40.0: ниже ключи reminders* срезаются на чтении, журнал остаётся сиротой — пол задаёт CURRENT_PLUGIN_VERSION в этом файле). */
   { from: '3.39.0', to: '3.40.0',
     migrate: function (snap) { /* no-op: новое свойство проекта + settings-ключи, snapshot shape unchanged */ },
     note: 'v3.40.0: #112 reminders journal property + reminders* settings keys'

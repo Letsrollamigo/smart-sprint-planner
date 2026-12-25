@@ -4,7 +4,7 @@ Smart Sprint Planner
 
 Copyright 2024-2026 Olear Arseny <arsenyolear@gmail.com>
 
-Licensed under the Apache License, Version 2.0 (the "License");
+Licensed under the MIT License (the "License");
 see LICENSE for details.
 
 ## Third-party assets
@@ -18,8 +18,8 @@ Bundled icons: update, settings, task, bars, history, checkmark, add, close,
 trash, group, user, comment.
 
 Original repository: https://github.com/JetBrains/icons
-License: Apache License 2.0 — same as this project, no separate attribution
-required beyond this NOTICE.
+License: Apache License 2.0. This NOTICE keeps the copyright and attribution
+notice for the bundled icons, as the license requires.
 
 ### React / ReactDOM (MIT)
 

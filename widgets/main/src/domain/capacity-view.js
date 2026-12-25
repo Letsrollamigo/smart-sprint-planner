@@ -521,7 +521,7 @@ function loadAndRender(deps, keep) {
   var absFailed = false;   /* #67 H3 — гейт _saveAbsences */
   jobs.push(deps.apiGet('absences').then(function (r) { deps.state.setAbsences(r && r.absences ? r.absences : {}); }).catch(function () { deps.state.setAbsences({}); absFailed = true; }));
   /* admin-гейт CSV — резолвим в общем load-батче (не в render → render остаётся sync,
-     без host-prop чтения; capacity-view.js остаётся namespace-sed-идентичным форкам). */
+     без host-prop чтения). */
   var canCsvP = (typeof deps.checkSettingsManager === 'function') ? deps.checkSettingsManager() : Promise.resolve(false);
   jobs.push(canCsvP.then(function (can) { var u = deps.state.getCapacityUiState() || {}; u.canCsv = !!can; deps.state.setCapacityUiState(u); }).catch(function () { var u = deps.state.getCapacityUiState() || {}; u.canCsv = false; deps.state.setCapacityUiState(u); }));
   /* #51 — гейт глобального пуша: только global-режим (в project-scope нет

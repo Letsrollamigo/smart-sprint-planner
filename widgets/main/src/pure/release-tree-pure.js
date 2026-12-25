@@ -1,7 +1,7 @@
 /* release-tree-pure.js — #48 R3.2 дерево состава релиза (US-R3-04).
    Pure-билдер (leaf-слой): плоский состав + parent-ссылки → flatten-DFS список строк
-   для рендера деревом (эпик → стори → таска, макет design/mirror/release/planned-card.html
-   .tree). Зоны НЕ считает — приходят готовыми в items (live: computeZone release-view;
+   для рендера деревом (эпик → стори → таска).
+   Зоны НЕ считает — приходят готовыми в items (live: computeZone release-view;
    история: zone из слепка), слой pure доменные мосты не тянет (гейт B2).
 
    Контракт buildReleaseTree(items):

@@ -11,8 +11,8 @@ import { LOG_FIELDS, createLog } from '../src/log.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
 
-test('fork-agnostic: в src/ нет значений брендинга и id приложений, кроме branding.js', () => {
-  // Запрещённые литералы выводятся из самого branding.js (никаких имён форков в тесте):
+test('брендинг: в src/ нет значений брендинга и id приложений, кроме branding.js', () => {
+  // Запрещённые литералы выводятся из самого branding.js (в тесте их имён нет):
   // id приложения, название продукта, хост документации и любой id вида «<слово>-sprint-planner».
   const host = new URL(branding.docsUrl).host;
   const needles = [branding.appId, branding.productName.toLowerCase(), host];

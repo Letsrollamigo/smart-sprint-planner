@@ -215,8 +215,8 @@ test('X3: гейт краснеет на несуществующем экспо
 
 /* ─────────────── W: мосты window ─────────────── */
 
-/* `window.__X_ИМЯ` (а также globalThis/self). Префикс моста в редакциях разный, поэтому
-   в шаблоне он не зашит. */
+/* `window.__X_ИМЯ` (а также globalThis/self). Префикс моста в шаблоне не зашит:
+   матчится любой `__<ИМЯ>_`. */
 function isBridge(node) {
   return !!node && ts.isPropertyAccessExpression(node) && ts.isIdentifier(node.expression)
     && /^(window|globalThis|self)$/.test(node.expression.text) && /^__[A-Z]+_/.test(node.name.text);

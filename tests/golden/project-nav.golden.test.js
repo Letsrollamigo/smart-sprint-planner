@@ -13,7 +13,7 @@
  * (_loadAndRenderProject) ОСТАЮТСЯ в ядре → в модуль приходят late-binding deps;
  * кросс-кластерные хуки (share/draft/i18n/loaders/settings + chrome) — через core-
  * делегаторы. gm.set-стабы их перехватывают. _NO_PROJECT_SENTINEL — object-ref ядра.
- * LS-ключ last-used per-fork (ssp_/ssp_) → core-dep литерал → safeLs читает localStorage.
+ * LS-ключ last-used → core-dep литерал → safeLs читает localStorage.
  */
 'use strict';
 
